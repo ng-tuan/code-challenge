@@ -1,27 +1,112 @@
-<html>
+<!doctype html>
+<html lang="en">
 
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fancy Form</title>
-
-  <!-- You may add more stuff here -->
-  <link href="style.css" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fancy Swap Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 </head>
 
 <body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-pill">SWAP LAB</span>
+        <h1>Trade assets seamlessly</h1>
+        <p>Live prices are fetched from the Switcheo price feed and refreshed automatically.</p>
+      </div>
+      <div class="status-card" id="price-status" aria-live="polite">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Fetching prices</strong>
+          <small>Connecting to oracle…</small>
+        </div>
+      </div>
+    </header>
 
-  <!-- You may reorganise the whole HTML, as long as your form achieves the same effect. -->
-  <form onsubmit="return !1">
-    <h5>Swap</h5>
-    <label for="input-amount">Amount to send</label>
-    <input id="input-amount" />
+    <main class="swap-card">
+      <form id="swap-form" novalidate>
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Swap</p>
+            <h2>Currency exchange</h2>
+          </div>
+          <button type="button" class="ghost-btn" id="refresh-btn">
+            <span aria-hidden="true">↻</span> Refresh prices
+          </button>
+        </div>
 
-    <label for="output-amount">Amount to receive</label>
-    <input id="output-amount" />
+        <section class="swap-panel">
+          <div class="panel-label">
+            <span>From</span>
+            <small id="from-price-hint">—</small>
+          </div>
+          <div class="panel-body">
+            <input type="number" id="input-amount" name="fromAmount" min="0" step="any" placeholder="0.00"
+              autocomplete="off" required />
+            <div class="token-select">
+              <button class="token-trigger" type="button" id="from-token-btn">
+                <img alt="From token" class="token-icon" id="from-token-icon" />
+                <span id="from-token-symbol">—</span>
+                <span class="chevron">▾</span>
+              </button>
+              <ul class="token-menu" id="from-token-menu" role="listbox"></ul>
+            </div>
+          </div>
+        </section>
 
-    <button>CONFIRM SWAP</button>
-  </form>
-  <script src="script.js"></script>
+        <button type="button" class="swap-toggle" id="swap-toggle" aria-label="Swap selected tokens">⇅</button>
+
+        <section class="swap-panel">
+          <div class="panel-label">
+            <span>To</span>
+            <small id="to-price-hint">—</small>
+          </div>
+          <div class="panel-body">
+            <input type="text" id="output-amount" name="toAmount" readonly placeholder="0.00" />
+            <div class="token-select">
+              <button class="token-trigger" type="button" id="to-token-btn">
+                <img alt="To token" class="token-icon" id="to-token-icon" />
+                <span id="to-token-symbol">—</span>
+                <span class="chevron">▾</span>
+              </button>
+              <ul class="token-menu" id="to-token-menu" role="listbox"></ul>
+            </div>
+          </div>
+        </section>
+
+        <div class="rate-row" id="rate-row">
+          <p id="rate-text">Exchange rate will appear here.</p>
+          <p id="slippage-text">Price impact: <strong>&lt; 0.01%</strong></p>
+        </div>
+
+        <div class="form-error" id="form-error" aria-live="polite"></div>
+
+        <button type="submit" class="primary-btn" id="submit-btn" disabled>
+          <span class="btn-label">Enter an amount</span>
+          <span class="btn-spinner"></span>
+        </button>
+        <p class="fine-print">This is a demo – no assets will be moved. Prices refresh on demand.</p>
+      </form>
+    </main>
+  </div>
+
+  <template id="token-option-template">
+    <li class="token-option" role="option">
+      <img class="token-icon" alt="" />
+      <div class="token-info">
+        <span class="token-symbol"></span>
+        <small class="token-price"></small>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
